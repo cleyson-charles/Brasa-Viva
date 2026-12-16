@@ -189,12 +189,12 @@
       "type": "image"
     },
     {
-      "src": "assets/ed02b250-5c04-4f5a-b1d6-57f91099ebaf.jpeg",
-      "type": "image"
-    },
-    {
       "src": "assets/fa4ad87d-0e87-464a-ae15-12dbdaf69ab5.mov",
       "type": "video"
+    },
+    {
+      "src": "assets/ed02b250-5c04-4f5a-b1d6-57f91099ebaf.jpeg",
+      "type": "image"
     }
   ]
 }
