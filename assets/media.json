@@ -27,6 +27,22 @@
     {
       "src": "assets/IMG_1745.mov",
       "type": "video"
+    },
+    {
+      "src": "assets/44c8a26d-e17d-421e-9c6d-3b8313b1a969.jpeg",
+      "type": "image"
+    },
+    {
+      "src": "assets/81454c30-4b77-4955-b78f-1b54eb9e2e04.jpeg",
+      "type": "image"
+    },
+    {
+      "src": "assets/c90f3ff5-fdba-406a-bd73-23b6a5067704.jpeg",
+      "type": "image"
+    },
+    {
+      "src": "assets/9ce9175c-3d2c-461d-9c34-daa06361aa71.mov",
+      "type": "video"
     }
   ]
 }
