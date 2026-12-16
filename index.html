@@ -45,8 +45,8 @@ function render(){
  if(isVideo){
    media.playsInline=true;media.setAttribute('playsinline','');media.autoplay=true;media.muted=true;media.defaultMuted=true;media.controls=false;media.preload='auto';
    media.src=item.src;
-   media.addEventListener('playing',()=>{fadeAudio(.16,900);$('audioStatus').textContent='♫ Trilha em volume reduzido'},{once:true});
-   media.addEventListener('ended',()=>{fadeAudio(.72,1100);if(!paused)advance()});
+   media.addEventListener('playing',()=>{$('audioStatus').textContent='♫ Música tema'},{once:true});
+   media.addEventListener('ended',()=>{if(!paused)advance()});
    media.addEventListener('error',()=>{clearTimeout(timer);timer=setTimeout(()=>{if(!paused)advance()},1800)},{once:true});
  }else{
    media.src=item.src;media.alt=item.caption||'Memória Brasa Viva';
@@ -56,7 +56,7 @@ function render(){
  frame.appendChild(media);
  if(previous){setTimeout(()=>{if(previous.parentNode===frame)previous.remove()},1300);}
  if(isVideo){
-   $('audioStatus').textContent='♫ Trilha em volume reduzido';
+   $('audioStatus').textContent='♫ Música tema';
    media.addEventListener('canplay',()=>{requestAnimationFrame(()=>media.classList.add('visible'));media.play().catch(()=>{ $('audioStatus').textContent='♫ Vídeo aguardando reprodução'; })},{once:true});
    media.load();
    timer=setTimeout(()=>{if(!paused&&media.paused){media.play().catch(()=>{});}},500);
@@ -71,7 +71,7 @@ function render(){
  $('progress').style.width=((index+1)/items.length*100)+'%';
 }
 function advance(){if(!items.length){showEnd();return}if(index<items.length-1){index++;render()}else showEnd()}
-function showEnd(){clearTimeout(timer);const v=$('mediaFrame').querySelector('video');if(v)v.pause();story.classList.add('hidden');ending.classList.remove('hidden');fadeAudio(.35,1200)}
+function showEnd(){clearTimeout(timer);const v=$('mediaFrame').querySelector('video');if(v)v.pause();story.classList.add('hidden');ending.classList.remove('hidden')}
 function start(){intro.classList.add('hidden');ending.classList.add('hidden');story.classList.remove('hidden');index=0;paused=false;$('pause').textContent='PAUSAR';audio.pause();audio.currentTime=0;audio.volume=0;audio.muted=false;audio.load();const playPromise=audio.play();if(playPromise&&typeof playPromise.then==='function'){playPromise.then(()=>{fadeAudio(.72,2400);$('audioStatus').textContent='♫ Música tema'}).catch(()=>{$('audioStatus').textContent='♫ Toque aqui para ativar a música'})}render()}
 $('audioStatus').addEventListener('click',()=>{audio.muted=false;audio.play().then(()=>{fadeAudio(.72,900);$('audioStatus').textContent='♫ Música tema'}).catch(()=>{$('audioStatus').textContent='♫ Não foi possível iniciar o áudio'})});
 audio.addEventListener('error',()=>{$('audioStatus').textContent='♫ Erro ao carregar a música'});
