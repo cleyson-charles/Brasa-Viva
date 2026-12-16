@@ -101,10 +101,22 @@ function render(){
 }
 function advance(){if(!items.length){showEnd();return}if(index<items.length-1){index++;paused=false;$('pause').textContent='PAUSAR';render()}else showEnd()}
 function previous(){if(index>0){index--;paused=false;$('pause').textContent='PAUSAR';render()}}
-function showEnd(){clearPlayback();const v=$('mediaFrame').querySelector('video');if(v)v.pause();story.classList.add('hidden');ending.classList.remove('hidden')}
+function showEnd(){
+ clearPlayback();
+ const v=$('mediaFrame').querySelector('video');if(v)v.pause();
+ paused=true;
+ $('pause').textContent='RETROSPECTIVA CONCLUÍDA';
+ $('pause').disabled=true;
+ $('counter').textContent='RETROSPECTIVA CONCLUÍDA';
+ updateProgress(100);
+ $('audioStatus').textContent='♫ A música continua enquanto você lê';
+ const firstText=story.querySelector('.narrative-hero');
+ if(firstText){setTimeout(()=>firstText.scrollIntoView({behavior:'smooth',block:'start'}),650)}
+}
 async function start(){
+ window.scrollTo({top:0,behavior:'instant'});
  intro.classList.add('hidden');ending.classList.add('hidden');story.classList.remove('hidden');
- index=0;paused=false;$('pause').textContent='PAUSAR';clearPlayback();clearInterval(fadeTimer);
+ index=0;paused=false;$('pause').disabled=false;$('pause').textContent='PAUSAR';clearPlayback();clearInterval(fadeTimer);
  musicShouldRun=false;audio.pause();audio.currentTime=0;audio.volume=0;audio.muted=false;
  musicShouldRun=true;starting=true;
  const p=audio.play();
