@@ -108,8 +108,8 @@ function showEnd(){
  $('counter').textContent='RETROSPECTIVA CONCLUÍDA';
  updateProgress(100);
  $('audioStatus').textContent='♫ A música continua enquanto você lê';
- const firstText=story.querySelector('.narrative-hero');
- if(firstText){setTimeout(()=>firstText.scrollIntoView({behavior:'smooth',block:'start'}),650)}
+ const nextSection=$('themeSection');
+ if(nextSection){setTimeout(()=>nextSection.scrollIntoView({behavior:'smooth',block:'start'}),650)}
 }
 async function start(){
  window.scrollTo({top:0,behavior:'instant'});
