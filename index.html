@@ -32,7 +32,6 @@
   <div class="kicker">A NOSSA TRILHA</div>
   <h2>Uma música para acompanhar essa história.</h2>
   <p>A música que acompanhou esta caminhada e que agora faz parte das nossas lembranças.</p>
-  <button class="control" id="themePlay" type="button">OUVIR A MÚSICA TEMA</button>
 </section>
 <section class="narrative-copy" id="thanksSection">
   <div class="kicker">COM CARINHO, BRASA VIVA</div>
@@ -139,7 +138,7 @@ function restoreThemeAfterThanks(){if(musicShouldRun){keepThemeRunning();fadeAud
 thanksVideo.addEventListener('play',lowerThemeForThanks);
 thanksVideo.addEventListener('pause',restoreThemeAfterThanks);
 thanksVideo.addEventListener('ended',restoreThemeAfterThanks);
-$('themePlay').addEventListener('click',()=>{audio.muted=false;musicShouldRun=true;audio.play().then(()=>{fadeAudio(THEME_VOLUME,900);$('audioStatus').textContent='♫ Música tema'}).catch(()=>{$('audioStatus').textContent='♫ Toque para ativar a música'})});
+
 $('begin').addEventListener('click',start);$('startGallery').addEventListener('click',beginGallery);$('replay').addEventListener('click',start);
 $('next').addEventListener('click',advance);$('back').addEventListener('click',previous);
 $('pause').addEventListener('click',()=>{
