@@ -1,3 +1,32 @@
 {
-  "items": []
+  "items": [
+    {
+      "src": "assets/2D5967DC-F360-4370-833F-03A386B64182.jpeg",
+      "type": "image"
+    },
+    {
+      "src": "assets/9b21cd9c-2a47-47d7-8a8a-b61901a18de8.jpeg",
+      "type": "image"
+    },
+    {
+      "src": "assets/C7EE7070-9B31-4FC9-A7BC-0F3448F0F40B.jpeg",
+      "type": "image"
+    },
+    {
+      "src": "assets/IMG_9008.jpeg",
+      "type": "image"
+    },
+    {
+      "src": "assets/IMG_1729.mov",
+      "type": "video"
+    },
+    {
+      "src": "assets/IMG_1734.mov",
+      "type": "video"
+    },
+    {
+      "src": "assets/IMG_1745.mov",
+      "type": "video"
+    }
+  ]
 }
