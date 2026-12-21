@@ -184,7 +184,7 @@ function fadeThemeForThanks(target,duration=900){
 }
 function lowerThemeForThanks(){
  thanksVideoActive=true;
- if(musicShouldRun&&!audio.paused)fadeThemeForThanks(.05,650);
+ if(musicShouldRun&&!audio.paused)fadeThemeForThanks(.02,650);
 }
 function restoreThemeAfterThanks(){
  thanksVideoActive=false;
@@ -193,7 +193,7 @@ function restoreThemeAfterThanks(){
 thanksVideo.addEventListener('play',lowerThemeForThanks);
 thanksVideo.addEventListener('playing',lowerThemeForThanks);
 thanksVideo.addEventListener('timeupdate',()=>{
- if(thanksVideoActive&&musicShouldRun){if(themeGain&&themeContext){if(themeGain.gain.value>.12)themeGain.gain.setValueAtTime(.05,themeContext.currentTime)}else if(audio.volume>.12){audio.volume=.05}}
+ if(thanksVideoActive&&musicShouldRun){if(themeGain&&themeContext){if(themeGain.gain.value>.12)themeGain.gain.setValueAtTime(.02,themeContext.currentTime)}else if(audio.volume>.12){audio.volume=.02}}
 });
 thanksVideo.addEventListener('pause',restoreThemeAfterThanks);
 thanksVideo.addEventListener('ended',restoreThemeAfterThanks);
