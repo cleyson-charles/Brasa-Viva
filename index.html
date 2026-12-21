@@ -37,13 +37,13 @@
   <div class="kicker">UMA MENSAGEM DO PROFESSOR</div>
   <h2>Obrigado por fazerem parte da minha história também.</h2>
   <p>Preparei esta mensagem com muito carinho para vocês.</p>
-  <div class="thanks-placeholder" id="thanksPlaceholder">
+  <div class="thanks-placeholder hidden" id="thanksPlaceholder">
     <div class="placeholder-mark">▶</div>
     <h3>Nosso vídeo de agradecimento</h3>
     <p>Em breve, este espaço receberá uma mensagem especial. O vídeo será inserido aqui assim que estiver gravado.</p>
     <span>VÍDEO EM PREPARAÇÃO</span>
   </div>
-  <video id="thanksVideo" class="thanks-video hidden" controls playsinline preload="metadata"></video>
+  <video id="thanksVideo" class="thanks-video" controls playsinline preload="metadata"></video>
 </section>
 <section class="narrative-copy closing-copy" id="finalMessage">
   <div class="kicker">COM GRATIDÃO</div>
@@ -133,6 +133,9 @@ audio.addEventListener('error',()=>{$('audioStatus').textContent='♫ Erro ao ca
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)keepThemeRunning()});
 window.addEventListener('pageshow',keepThemeRunning);
 const thanksVideo=$('thanksVideo'),thanksPlaceholder=$('thanksPlaceholder');
+thanksVideo.src='assets/IMG_3661_qualidade_25MB.mov?v=20261221-1';
+thanksVideo.load();
+thanksPlaceholder.classList.add('hidden');
 function lowerThemeForThanks(){fadeAudio(.16,900)}
 function restoreThemeAfterThanks(){if(musicShouldRun){keepThemeRunning();fadeAudio(THEME_VOLUME,1600)}}
 thanksVideo.addEventListener('play',lowerThemeForThanks);
