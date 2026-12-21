@@ -136,9 +136,29 @@ const thanksVideo=$('thanksVideo'),thanksPlaceholder=$('thanksPlaceholder');
 thanksVideo.src='assets/IMG_3661_qualidade_25MB.mov?v=20261221-1';
 thanksVideo.load();
 thanksPlaceholder.classList.add('hidden');
-function lowerThemeForThanks(){fadeAudio(.16,900)}
-function restoreThemeAfterThanks(){if(musicShouldRun){keepThemeRunning();fadeAudio(THEME_VOLUME,1600)}}
+let thanksFadeTimer=null,thanksVideoActive=false;
+function fadeThemeForThanks(target,duration=900){
+ clearInterval(thanksFadeTimer);
+ const from=audio.volume,steps=36;let step=0;
+ thanksFadeTimer=setInterval(()=>{
+   step++;
+   audio.volume=Math.max(0,Math.min(1,from+(target-from)*step/steps));
+   if(step>=steps)clearInterval(thanksFadeTimer);
+ },duration/steps);
+}
+function lowerThemeForThanks(){
+ thanksVideoActive=true;
+ if(musicShouldRun&&!audio.paused)fadeThemeForThanks(.10,650);
+}
+function restoreThemeAfterThanks(){
+ thanksVideoActive=false;
+ if(musicShouldRun){keepThemeRunning();fadeThemeForThanks(THEME_VOLUME,1600)}
+}
 thanksVideo.addEventListener('play',lowerThemeForThanks);
+thanksVideo.addEventListener('playing',lowerThemeForThanks);
+thanksVideo.addEventListener('timeupdate',()=>{
+ if(thanksVideoActive&&musicShouldRun&&audio.volume>.12){audio.volume=.10}
+});
 thanksVideo.addEventListener('pause',restoreThemeAfterThanks);
 thanksVideo.addEventListener('ended',restoreThemeAfterThanks);
 
